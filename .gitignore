@@ -17,10 +17,15 @@ node_modules/
 dist/
 coverage/
 npm-debug.log*
+.npm-cache/
 
 # IDE
 .idea/
 .vscode/
+
+# Local UI verification artifacts
+shots/
+.browser-profile/
 
 # OS
 .DS_Store
