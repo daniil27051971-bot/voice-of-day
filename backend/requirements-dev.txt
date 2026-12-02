@@ -2,3 +2,6 @@
 
 pytest
 httpx
+
+pytest-asyncio
+pytest-cov

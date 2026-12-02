@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 from pydantic import model_validator
@@ -38,6 +39,9 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_security(self):
+        if len(self.jwt_secret_key.encode("utf-8")) < 32:
+            raise ValueError("JWT_SECRET_KEY must be at least 32 bytes")
+
         if self.app_env == "production":
             if self.jwt_secret_key == DEFAULT_JWT_SECRET:
                 raise ValueError(
@@ -45,6 +49,15 @@ class Settings(BaseSettings):
                 )
             if not self.cookie_secure:
                 raise ValueError("COOKIE_SECURE must be true in production")
+
+            if any(
+                "localhost" in origin or "127.0.0.1" in origin
+                for origin in self.allowed_origin_set
+            ):
+                raise ValueError(
+                    "Production allowed origins must not contain localhost"
+                )
+
         return self
 
 
